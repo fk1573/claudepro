@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能监控系统 - 行人车辆检测与异常行为识别</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <h1>智能监控系统</h1>
+            <span class="subtitle">行人车辆检测与异常行为识别</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="status-indicator" id="statusIndicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">已停止</span>
+            </span>
+            <span class="current-time" id="currentTime"></span>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 左侧：视频区域 -->
+        <div class="video-section">
+            <div class="video-container">
+                <img id="videoFeed" src="/video_feed" alt="视频画面">
+                <div class="video-placeholder" id="videoPlaceholder">
+                    <span>等待开始检测...</span>
+                </div>
+            </div>
+
+            <!-- 控制栏 -->
+            <div class="control-bar">
+                <div class="control-row">
+                    <button class="btn btn-start" id="btnStart" onclick="startDetection()">开始检测</button>
+                    <button class="btn btn-stop" id="btnStop" onclick="stopDetection()" disabled>停止检测</button>
+
+                    <div class="source-selector">
+                        <label>视频源:</label>
+                        <select id="sourceType" onchange="onSourceTypeChange()">
+                            <option value="camera">摄像头</option>
+                            <option value="rtsp">RTSP 地址</option>
+                            <option value="file">上传视频</option>
+                        </select>
+                    </div>
+
+                    <div class="source-input" id="cameraInput">
+                        <label>摄像头编号:</label>
+                        <input type="number" id="cameraId" value="0" min="0" max="10" style="width:60px">
+                    </div>
+
+                    <div class="source-input hidden" id="rtspInput">
+                        <label>RTSP 地址:</label>
+                        <input type="text" id="rtspUrl" placeholder="rtsp://..." style="width:220px">
+                    </div>
+
+                    <div class="source-input hidden" id="fileInput">
+                        <input type="file" id="videoFile" accept="video/*" style="display:none">
+                        <button class="btn btn-upload" onclick="document.getElementById('videoFile').click()">选择视频文件</button>
+                        <span class="file-name" id="fileName"></span>
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="confidence-slider">
+                        <label>置信度阈值:</label>
+                        <input type="range" id="confidenceSlider" min="0.1" max="1.0" step="0.05" value="0.5">
+                        <span id="confidenceValue">0.50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：信息面板 -->
+        <div class="info-panel">
+            <!-- 实时统计 -->
+            <div class="panel-section">
+                <h3 class="panel-title">实时统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-card stat-person">
+                        <div class="stat-icon">&#128694;</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="personCount">0</div>
+                            <div class="stat-label">行人数量</div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-vehicle">
+                        <div class="stat-icon">&#128663;</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="vehicleCount">0</div>
+                            <div class="stat-label">车辆数量</div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-fps">
+                        <div class="stat-icon">&#9201;</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="fpsValue">0.0</div>
+                            <div class="stat-label">当前帧率</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 异常事件日志 -->
+            <div class="panel-section">
+                <h3 class="panel-title">异常事件日志</h3>
+                <div class="alert-log" id="alertLog">
+                    <div class="empty-hint">暂无异常事件</div>
+                </div>
+            </div>
+
+            <!-- 异常截图预览 -->
+            <div class="panel-section">
+                <h3 class="panel-title">异常截图</h3>
+                <div class="screenshot-grid" id="screenshotGrid">
+                    <div class="empty-hint">暂无截图</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片放大弹窗 -->
+    <div class="modal-overlay hidden" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img id="modalImage" src="" alt="截图预览">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
