@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="monitor-layout">
+    <div class="video-section">
+        <div class="video-wrapper">
+            <img id="video-feed" src="/video_feed" alt="视频流">
+        </div>
+    </div>
+
+    <div class="side-panel">
+        <div class="stats-card">
+            <h3>实时统计</h3>
+            <div class="stat-item">
+                <span class="stat-label">人数</span>
+                <span class="stat-value" id="person-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">车辆</span>
+                <span class="stat-value vehicle" id="vehicle-count">0</span>
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <h3>速度监测</h3>
+            <div id="speed-list" class="speed-list">
+                <p class="empty-hint">暂无跟踪目标</p>
+            </div>
+        </div>
+
+        <div class="stats-card alert-card" id="alert-panel" style="display:none;">
+            <h3>异常报警</h3>
+            <div id="alert-content"></div>
+        </div>
+    </div>
+</div>
+
+<div class="recent-alerts-section">
+    <div class="section-header">
+        <h3>最近异常记录</h3>
+        <a href="/alerts" class="btn btn-sm">查看全部</a>
+    </div>
+    <div class="recent-alerts-scroll" id="recent-alerts">
+        <p class="empty-hint">暂无异常记录</p>
+    </div>
+</div>
+{% endblock %}
