@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="alerts-page">
+    <h2>异常记录</h2>
+
+    <div class="filter-bar">
+        <a href="/alerts" class="btn btn-filter {% if not alert_type %}active{% endif %}">全部</a>
+        <a href="/alerts?type=fight" class="btn btn-filter {% if alert_type == 'fight' %}active{% endif %}">暴力</a>
+        <a href="/alerts?type=fall" class="btn btn-filter {% if alert_type == 'fall' %}active{% endif %}">跌倒</a>
+    </div>
+
+    <div class="alerts-grid">
+        {% for record in records %}
+        <div class="alert-record-card">
+            <div class="alert-thumbnail" onclick="showImage('/static/{{ record.image_path }}')">
+                <img src="/static/{{ record.image_path }}" alt="{{ record.alert_type }}">
+            </div>
+            <div class="alert-info">
+                <span class="alert-type-badge {{ record.alert_type }}">
+                    {{ '暴力' if record.alert_type == 'fight' else '跌倒' }}
+                </span>
+                <span class="alert-conf">置信度: {{ "%.2f"|format(record.confidence) }}</span>
+                <span class="alert-time">{{ record.timestamp }}</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-hint">暂无异常记录</p>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        {% if page > 1 %}
+            <a href="/alerts?page={{ page - 1 }}{% if alert_type %}&type={{ alert_type }}{% endif %}"
+               class="btn btn-sm">上一页</a>
+        {% endif %}
+        <span class="page-info">第 {{ page }} / {{ total_pages }} 页</span>
+        {% if page < total_pages %}
+            <a href="/alerts?page={{ page + 1 }}{% if alert_type %}&type={{ alert_type }}{% endif %}"
+               class="btn btn-sm">下一页</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 图片弹窗 -->
+<div class="modal-overlay" id="image-modal" onclick="hideImage()">
+    <img id="modal-image" src="" alt="大图">
+</div>
+{% endblock %}
